@@ -1,0 +1,243 @@
+{
+  "name": "port-numbers",
+  "title": "Internet Port Numbers and Service Names (IANA Registry)",
+  "description": "Every port number and service name registered with IANA: 6,344 services, from ssh on port 22 and http on 80 to thousands of applications, with 6,106 individual port numbers assigned; nine in ten assigned ports are below 10,000, and 686 of the 1,024 system ports are taken. The IANA Service Name and Transport Protocol Port Number Registry as a clean CSV, updated weekly.",
+  "licenses": [
+    {
+      "name": "CC0-1.0",
+      "path": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "title": "CC0 1.0: IANA and the IETF dedicate the protocol registries to the public domain (iana.org/help/licensing-terms)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "IANA, Service Name and Transport Protocol Port Number Registry",
+      "path": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "port-numbers",
+      "path": "data/port-numbers.csv",
+      "title": "Registered port numbers and their services",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "service_name",
+          "port",
+          "protocol"
+        ],
+        "fields": [
+          {
+            "name": "service_name",
+            "type": "string",
+            "description": "Registered service name (e.g. ssh, http)."
+          },
+          {
+            "name": "port",
+            "type": "string",
+            "description": "Port number or range (e.g. 6000-6063) as registered."
+          },
+          {
+            "name": "port_start",
+            "type": "integer",
+            "description": "First port of the entry."
+          },
+          {
+            "name": "port_end",
+            "type": "integer",
+            "description": "Last port of the entry (same as port_start for a single port)."
+          },
+          {
+            "name": "protocol",
+            "type": "string",
+            "description": "Transport protocol: tcp, udp, sctp or dccp; unspecified for a few old ranges registered without one."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "description": "Description as registered."
+          },
+          {
+            "name": "registration_date",
+            "type": "string",
+            "description": "Date (YYYY-MM-DD, or YYYY-MM) of registration, where recorded (blank for most older entries)."
+          },
+          {
+            "name": "modification_date",
+            "type": "string",
+            "description": "Date (YYYY-MM-DD, or YYYY-MM) of the latest change, where recorded."
+          },
+          {
+            "name": "reference",
+            "type": "string",
+            "description": "Specification or registration reference."
+          },
+          {
+            "name": "unauthorized_use_reported",
+            "type": "string",
+            "description": "IANA's note where unauthorized use of the port is known."
+          },
+          {
+            "name": "notes",
+            "type": "string",
+            "description": "Assignment notes, such as DNS-SD TXT keys."
+          }
+        ]
+      }
+    },
+    {
+      "name": "service-names",
+      "path": "data/service-names.csv",
+      "title": "Service names registered without a port",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "service_name",
+          "protocol"
+        ],
+        "fields": [
+          {
+            "name": "service_name",
+            "type": "string",
+            "description": "Registered service name, used for service discovery (DNS-SD) without a port."
+          },
+          {
+            "name": "protocol",
+            "type": "string",
+            "description": "Transport protocol named in the registration, or unspecified."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "description": "Description as registered."
+          },
+          {
+            "name": "registration_date",
+            "type": "string",
+            "description": "Date (YYYY-MM-DD, or YYYY-MM) of registration, where recorded (blank for most older entries)."
+          },
+          {
+            "name": "modification_date",
+            "type": "string",
+            "description": "Date (YYYY-MM-DD, or YYYY-MM) of the latest change, where recorded."
+          },
+          {
+            "name": "reference",
+            "type": "string",
+            "description": "Specification or registration reference."
+          },
+          {
+            "name": "unauthorized_use_reported",
+            "type": "string",
+            "description": "IANA's note where unauthorized use of the port is known."
+          },
+          {
+            "name": "notes",
+            "type": "string",
+            "description": "Assignment notes, such as DNS-SD TXT keys."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "ranges",
+      "title": "Nine in ten assigned port numbers are below 10,000",
+      "description": "Assigned individual port numbers (any protocol) by range of 1,000, from the IANA registry. Ports 0-1023 are system ports, 1024-49151 registered ports; 49152 and above are left for dynamic use.",
+      "resources": [
+        "port-numbers"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "filter": "isValid(datum.port_start) && datum.port_start !== '' && datum.port_start == datum.port_end"
+          },
+          {
+            "calculate": "toNumber(datum.port_start)",
+            "as": "p"
+          },
+          {
+            "bin": {
+              "step": 1000,
+              "extent": [
+                0,
+                50000
+              ]
+            },
+            "field": "p",
+            "as": [
+              "b0",
+              "b1"
+            ]
+          },
+          {
+            "aggregate": [
+              {
+                "op": "distinct",
+                "field": "p",
+                "as": "ports"
+              }
+            ],
+            "groupby": [
+              "b0",
+              "b1"
+            ]
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "x": {
+            "field": "b0",
+            "type": "quantitative",
+            "bin": {
+              "binned": true,
+              "step": 1000
+            },
+            "axis": {
+              "title": "Port number",
+              "format": ",d"
+            }
+          },
+          "x2": {
+            "field": "b1"
+          },
+          "y": {
+            "field": "ports",
+            "type": "quantitative",
+            "axis": {
+              "title": "Assigned port numbers"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "b0",
+              "type": "quantitative",
+              "format": ",d",
+              "title": "From"
+            },
+            {
+              "field": "ports",
+              "title": "Assigned ports"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
