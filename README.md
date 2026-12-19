@@ -1,17 +1,17 @@
-Every internet service that wants a fixed address on a computer registers a port number with IANA, the internet's numbers authority: ssh on 22, http on 80, https on 443. The registry now lists 6,344 services, with 6,106 individual port numbers assigned. Nine in ten assigned ports are below 10,000, and 686 of the 1,024 "system" ports reserved for core services are taken. This dataset is the IANA Service Name and Transport Protocol Port Number Registry as a clean CSV.
+Every internet service that wants a fixed address on a computer registers a port number with IANA, the internet's numbers authority: ssh on 22, http on 80, https on 443. The registry now lists 6,344 services with a port number, covering about 6,350 port numbers. Nine in ten assigned ports are below 10,000, and 686 of the 1,024 "system" ports reserved for core services are taken. This dataset is the IANA Service Name and Transport Protocol Port Number Registry as a clean CSV.
 
 ## What stands out
 
 - **Most services register for both TCP and UDP**, even if they use only one: http has entries for tcp, udp and sctp.
-- **IANA flags unauthorized use on about 60 ports**, where software is known to use a port it never registered.
+- **IANA flags unauthorized use on about 40 assigned ports**, where software is known to use a port it never registered.
 - **About a thousand service names have no port at all**: they are registered for service discovery (DNS-SD) only.
 
 ## Data
 
-- `data/port-numbers.csv`: one row per service name, port and protocol: the name, the port or port range, its first and last port, the transport protocol (tcp, udp, sctp or dccp; unspecified for a few old ranges), the description, registration and modification dates where recorded, the reference, IANA's note on unauthorized use, and assignment notes.
+- `data/port-numbers.csv`: one row per service name, port and protocol: the name, the port or port range, its first and last port, the transport protocol (tcp, udp, sctp or dccp; unspecified for a few old entries), the description, registration and modification dates where recorded, the reference, IANA's note on unauthorized use, and assignment notes.
 - `data/service-names.csv`: the service names registered without a port, with the protocol they name (if any) and the same details.
 
-Unassigned and reserved ranges are left out, as are the registry's assignee and contact columns, which mostly name individual people. Ports are grouped by IANA into system ports (0-1023), user or registered ports (1024-49151) and dynamic or private ports (49152-65535), which are never assigned. A registration says which service may use a port; it does not stop other software using it. Registration dates are blank for most entries made before about 2002.
+Unassigned and reserved ranges are left out, as are a handful of ports set aside for private use without a service name, and the registry's assignee and contact columns, which mostly name individual people. Ports are grouped by IANA into system ports (0-1023), user or registered ports (1024-49151) and dynamic or private ports (49152-65535), which are never assigned. A registration says which service may use a port; it does not stop other software using it. Registration dates are blank for most entries made before about 2002.
 
 ## Source and licence
 

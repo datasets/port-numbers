@@ -766,6 +766,7 @@ raop,unspecified,Remote Audio Output Protocol (AirTunes),,2011-10-14,,,Defined T
 rapta,tcp,Industrial IOT self-discovery network,2022-09-22,,,,Defined TXT keys: version
 rbr,unspecified,RBR Instrument Communication,,,,,Defined TXT keys: None
 rce,unspecified,PowerCard,,,,,Defined TXT keys: None
+rdp,unspecified,Windows Remote Desktop Protocol,,,,,Defined TXT keys: None
 realplayfavs,unspecified,RealPlayer Shared Favorites,,,,,Defined TXT keys: None
 recipe-box,tcp,The Recipe Box Exchange,2011-08-23,,,,Defined TXT keys: txtvers
 recipe-sharing,tcp,Recipe Sharing Protocol,2007-11,,,,Defined TXT keys: [http://www.recipemanager.org/rsp/rsp10draft.html#dnssd]

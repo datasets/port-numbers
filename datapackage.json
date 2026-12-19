@@ -1,7 +1,7 @@
 {
   "name": "port-numbers",
   "title": "Internet Port Numbers and Service Names (IANA Registry)",
-  "description": "Every port number and service name registered with IANA: 6,344 services, from ssh on port 22 and http on 80 to thousands of applications, with 6,106 individual port numbers assigned; nine in ten assigned ports are below 10,000, and 686 of the 1,024 system ports are taken. The IANA Service Name and Transport Protocol Port Number Registry as a clean CSV, updated weekly.",
+  "description": "Every port number and service name registered with IANA: 6,344 services with a port number, from ssh on port 22 and http on 80 to thousands of applications, covering about 6,350 port numbers; nine in ten assigned ports are below 10,000, and 686 of the 1,024 system ports are taken. The IANA Service Name and Transport Protocol Port Number Registry as a clean CSV, updated weekly.",
   "licenses": [
     {
       "name": "CC0-1.0",
@@ -23,7 +23,7 @@
   "status": "monitored",
   "resources": [
     {
-      "name": "port-numbers",
+      "name": "ports",
       "path": "data/port-numbers.csv",
       "title": "Registered port numbers and their services",
       "mediatype": "text/csv",
@@ -58,7 +58,7 @@
           {
             "name": "protocol",
             "type": "string",
-            "description": "Transport protocol: tcp, udp, sctp or dccp; unspecified for a few old ranges registered without one."
+            "description": "Transport protocol: tcp, udp, sctp or dccp; unspecified for a few old entries registered without one."
           },
           {
             "name": "description",
@@ -102,7 +102,8 @@
       "schema": {
         "primaryKey": [
           "service_name",
-          "protocol"
+          "protocol",
+          "description"
         ],
         "fields": [
           {
@@ -155,7 +156,7 @@
       "title": "Nine in ten assigned port numbers are below 10,000",
       "description": "Assigned individual port numbers (any protocol) by range of 1,000, from the IANA registry. Ports 0-1023 are system ports, 1024-49151 registered ports; 49152 and above are left for dynamic use.",
       "resources": [
-        "port-numbers"
+        "ports"
       ],
       "specType": "vega-lite",
       "spec": {

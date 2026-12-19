@@ -24,7 +24,7 @@ def main():
         if not name:
             continue  # reserved and unassigned rows have no service name
         port, proto = r["Port Number"].strip(), r["Transport Protocol"].strip()
-        key = (name, port, proto)
+        key = (name, port, proto, "" if port else " ".join(r["Description"].split()))  # two port-less "rdp" entries differ by description
         if key in seen:
             continue  # the registry repeats a few entries
         seen.add(key)
@@ -39,7 +39,7 @@ def main():
         else:
             names.append([name, proto or "unspecified"] + common)
     assert len(out) > 11000 and len(names) > 900, (len(out), len(names))
-    assert len({(n[0], n[1]) for n in names}) == len(names)
+    assert len({(n[0], n[1], n[2]) for n in names}) == len(names)
     with open(ROOT / "data" / "service-names.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["service_name", "protocol", "description", "registration_date", "modification_date", "reference",
