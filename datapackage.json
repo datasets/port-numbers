@@ -1,7 +1,7 @@
 {
   "name": "port-numbers",
   "title": "Internet Port Numbers and Service Names (IANA Registry)",
-  "description": "Every port number and service name registered with IANA: 6,344 services with a port number, from ssh on port 22 and http on 80 to thousands of applications, covering about 6,350 port numbers; nine in ten assigned ports are below 10,000, and 686 of the 1,024 system ports are taken. The IANA Service Name and Transport Protocol Port Number Registry as a clean CSV, updated weekly.",
+  "description": "Every port number and service name registered with IANA: about 6,300 services with a port number, from ssh on port 22 and http on 80 to thousands of applications, covering about 6,350 port numbers; nine in ten assigned ports are below 10,000, and about two-thirds of the 1,024 system ports are taken. The IANA Service Name and Transport Protocol Port Number Registry as a clean CSV, updated weekly.",
   "licenses": [
     {
       "name": "CC0-1.0",
