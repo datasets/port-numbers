@@ -522,6 +522,8 @@ jeditx,unspecified,Jedit X,,,,,Defined TXT keys: None
 jini,unspecified,Jini Service Discovery,,,,,Defined TXT keys: None
 jmap,tcp,JSON Meta Application Protocol,2016-01-22,2019-07-16,[RFC 8620],,"This service name was previously assigned under the name ""JSON Mail Access Protocol"". This has been de-assigned and re-assigned with the approval of the previous assignee."
 jnx-kcsync,tcp,jollys keychain cloud sync protocol,2011-10-24,,,,Defined TXT keys: hash=<40hex characters> salt=<40hex characters> uuid=<40hex characters> Example: hash=5e7580598c0d7064d4fc79faaeb42585e1a675f8 salt=f0164cb3a0c3d7efe75abea8fda86d2d56c8dda9 uuid=db61dc092922252e45bbb264f59147138c7fd5fa
+jos,tcp,JOS Beacon discovery and authenticated capability rendezvous,2026-12-24,,,,"Defined TXT keys: v (version), m (visibility mode p/u), n (base64url 16-octet nonce; private mode), t (base64url 8 shuffled 16-octet recognition/padding slots; private mode)"
+jos,udp,JOS Beacon discovery and authenticated capability rendezvous,2026-12-24,,,,"Defined TXT keys: v (version), m (visibility mode p/u), n (base64url 16-octet nonce; private mode), t (base64url 8 shuffled 16-octet recognition/padding slots; private mode)"
 jtag,unspecified,Proprietary,,,,,"Defined TXT keys: blocked=<name of the device>, version=<firmware/instrument controller version>"
 jukebox,tcp,Jukebox Request Service,2011-10-18,,,,Defined TXT keys: None
 jukejoint,tcp,Music sharing protocol,2016-04-12,,,,Defined TXT keys: none
