@@ -1,4 +1,4 @@
-Every internet service that wants a fixed address on a computer registers a port number with IANA, the internet's numbers authority: ssh on 22, http on 80, https on 443. The registry now lists about 6,300 services with a port number, covering about 6,350 port numbers. Nine in ten assigned ports are below 10,000, and about two-thirds of the 1,024 "system" ports reserved for core services are taken. This dataset is the IANA Service Name and Transport Protocol Port Number Registry as a clean CSV.
+This is IANA's official list of internet port numbers as a clean CSV: ssh is on port 22, http on 80 and https on 443. IANA is the internet's numbers authority, and services that want an official port register with it. The Service Name and Transport Protocol Port Number Registry, as it is formally called, now lists about 6,300 services with a port number, covering about 6,350 port numbers. Nine in ten assigned ports are below 10,000, and about two-thirds of the 1,024 "system" ports reserved for core services are taken.
 
 ## What stands out
 
